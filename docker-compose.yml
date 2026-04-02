@@ -1,0 +1,25 @@
+version: '3'
+
+services:
+
+  mysql_db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: Ikigai2020@
+      MYSQL_DATABASE: cadastro
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  api:
+    build: ./api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mysql_db
+
+      
+
+volumes:
+  mysql_data:
